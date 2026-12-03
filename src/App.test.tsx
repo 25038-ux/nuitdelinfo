@@ -17,12 +17,16 @@ vi.mock('gsap/ScrollTrigger', () => ({
     create: vi.fn(() => ({ kill: vi.fn() })),
     refresh: vi.fn(),
     update: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
   },
 }))
 
 vi.mock('./three/particleScene', () => ({
   ParticleScene: class {
     setProgress = vi.fn()
+    setScrollY = vi.fn()
+    setAnchors = vi.fn()
     setPointer = vi.fn()
     setReducedMotion = vi.fn()
     resize = vi.fn()
