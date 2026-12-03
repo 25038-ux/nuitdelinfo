@@ -4,64 +4,37 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    /* Museum dark palette — aurora / bioluminescent nature-tech */
+    --background: 168 45% 4%;
+    --foreground: 45 30% 93%;
+    --card: 168 40% 6%;
+    --card-foreground: 45 30% 93%;
+    --popover: 168 40% 6%;
+    --popover-foreground: 45 30% 93%;
+    --primary: 152 76% 55%;
+    --primary-foreground: 168 60% 6%;
+    --secondary: 168 30% 12%;
+    --secondary-foreground: 45 30% 93%;
+    --muted: 168 25% 14%;
+    --muted-foreground: 160 15% 62%;
+    --accent: 43 96% 62%;
+    --accent-foreground: 168 60% 6%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+    --border: 168 25% 16%;
+    --input: 168 25% 16%;
+    --ring: 152 76% 55%;
+    --radius: 0.875rem;
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Museum-specific */
+    --ink: 45 30% 93%;
+    --ink-dim: 160 15% 62%;
+    --gold: 43 96% 62%;
+    --emerald: 152 76% 55%;
+    --cyan: 191 95% 62%;
+    --violet: 262 83% 72%;
+    --rose: 350 89% 70%;
+    --abyss: 168 45% 4%;
   }
 }
 
@@ -69,7 +42,183 @@
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    background-color: #04100c;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: hsl(var(--emerald) / 0.85);
+    color: #04100c;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--emerald));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #04100c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(168 25% 20%);
+    border-radius: 999px;
+    border: 2px solid #04100c;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(152 40% 35%);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', ui-serif, Georgia, serif;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .font-body {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-glow-emerald {
+    text-shadow:
+      0 0 24px hsl(var(--emerald) / 0.45),
+      0 0 80px hsl(var(--emerald) / 0.2);
+  }
+
+  .text-glow-gold {
+    text-shadow:
+      0 0 24px hsl(var(--gold) / 0.4),
+      0 0 90px hsl(var(--gold) / 0.18);
+  }
+
+  .glass {
+    background: linear-gradient(135deg, hsl(168 35% 8% / 0.72), hsl(168 40% 5% / 0.55));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(160 30% 30% / 0.35);
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, hsl(var(--emerald) / 0.6), hsl(var(--gold) / 0.6), transparent);
+    height: 1px;
+  }
+
+  /* Film grain / atmosphere overlay */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 9s steps(10) infinite;
+  }
+
+  .aurora-veil {
+    background:
+      radial-gradient(60% 45% at 15% 0%, hsl(152 76% 55% / 0.09), transparent 70%),
+      radial-gradient(50% 40% at 85% 10%, hsl(191 95% 62% / 0.08), transparent 70%),
+      radial-gradient(45% 40% at 60% 90%, hsl(43 96% 62% / 0.05), transparent 70%);
+  }
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -8%); }
+  30% { transform: translate(4%, 3%); }
+  50% { transform: translate(-6%, 6%); }
+  70% { transform: translate(7%, -4%); }
+  90% { transform: translate(-3%, 5%); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scroll-hint {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes shimmer-text {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@layer utilities {
+  .animate-float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+  .animate-pulse-soft {
+    animation: pulse-soft 4.5s ease-in-out infinite;
+  }
+  .animate-scroll-hint {
+    animation: scroll-hint 2.2s ease-in-out infinite;
+  }
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      hsl(var(--ink)) 35%,
+      hsl(var(--gold)) 50%,
+      hsl(var(--emerald)) 60%,
+      hsl(var(--ink)) 75%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-text 9s linear infinite;
+  }
+}
+
+/* Respect users who prefer reduced motion: freeze decorative loops */
+@media (prefers-reduced-motion: reduce) {
+  .grain::after,
+  .animate-float-slow,
+  .animate-pulse-soft,
+  .animate-scroll-hint,
+  .shimmer-text {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

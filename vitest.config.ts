@@ -17,8 +17,8 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov', 'html'],
       reportsDirectory: './coverage',
-      include: ['src/domain/**/*.ts', 'src/lib/**/*.ts', 'src/pages/**/*.tsx', 'src/App.tsx'],
-      exclude: ['src/test/**'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/test/**', 'src/main.tsx', '**/*.test.ts', '**/*.test.tsx'],
       thresholds: {
         lines: 60,
         functions: 60,
