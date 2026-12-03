@@ -26,7 +26,7 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex min-h-svh flex-col items-center justify-center px-5 text-center"
+      className="relative flex min-h-svh flex-col items-center justify-center px-5 py-24 text-center md:py-28"
       aria-label="Hall d'entrée du musée"
     >
       {/* soft scrim so the nebula never swallows the title */}
