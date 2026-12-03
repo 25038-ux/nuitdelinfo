@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { createElement, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { History, Sparkle, Telescope, type LucideIcon } from 'lucide-react';
 import { MILESTONES, type Era, type Milestone } from '../data/museum';
 import { isReducedMotion, subscribeReducedMotion } from '../lib/motion';
 
@@ -10,6 +11,12 @@ const ERA_STYLE: Record<Era, { chip: string; label: string }> = {
   souvenirs: { chip: 'border-cyan-300/40 text-cyan-200', label: 'Souvenirs' },
   present: { chip: 'border-amber-200/50 text-amber-200', label: 'Vous êtes ici' },
   avenir: { chip: 'border-emerald-300/40 text-emerald-200', label: 'Horizons' },
+};
+
+const ERA_ICON: Record<Era, LucideIcon> = {
+  souvenirs: History,
+  present: Sparkle,
+  avenir: Telescope,
 };
 
 function MilestoneCard({ milestone, big = false }: { milestone: Milestone; big?: boolean }) {
@@ -38,6 +45,14 @@ function MilestoneCard({ milestone, big = false }: { milestone: Milestone; big?:
           {milestone.title}
         </h3>
       </div>
+      {big && (
+        <div className="my-auto flex justify-center py-5" aria-hidden="true">
+          {createElement(ERA_ICON[milestone.era], {
+            className:
+              'size-20 text-white/[0.07] transition-all duration-700 group-hover:scale-110 group-hover:text-emerald-200/20',
+          })}
+        </div>
+      )}
       <p className="mt-6 text-sm leading-relaxed text-[hsl(var(--ink-dim))] md:text-[15px]">
         {milestone.text}
       </p>

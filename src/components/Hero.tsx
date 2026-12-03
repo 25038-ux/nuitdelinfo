@@ -16,7 +16,7 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
         .from('[data-hero="overline"]', { y: 24, opacity: 0, duration: 0.9, delay: 0.25 })
         .from('[data-hero="line"]', { y: 90, opacity: 0, duration: 1.15, stagger: 0.14 }, '-=0.5')
         .from('[data-hero="meta"]', { y: 30, opacity: 0, duration: 0.9 }, '-=0.55')
-        .from('[data-hero="cta"]', { y: 24, opacity: 0, duration: 0.8, stagger: 0.1 }, '-=0.5')
+        .from('[data-hero="cta"]', { y: 24, duration: 0.8, stagger: 0.1 }, '-=0.5')
         .from('[data-hero="hint"]', { opacity: 0, duration: 1 }, '-=0.2');
     }, rootRef);
     return () => ctx.revert();
@@ -29,6 +29,15 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
       className="relative flex min-h-svh flex-col items-center justify-center px-5 text-center"
       aria-label="Hall d'entrée du musée"
     >
+      {/* soft scrim so the nebula never swallows the title */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(58% 46% at 50% 46%, rgba(3, 12, 9, 0.66) 0%, rgba(3, 12, 9, 0.28) 55%, transparent 78%)',
+        }}
+        aria-hidden="true"
+      />
       <p
         data-hero="overline"
         className="mb-7 flex items-center gap-3 text-[12px] uppercase tracking-[0.42em] text-emerald-200/80 md:text-[13px]"

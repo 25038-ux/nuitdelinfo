@@ -1,73 +1,75 @@
-# React + TypeScript + Vite
+# Le Musée des Réussites de l'Humanité · 2006—2046
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Défi national — Nuit de l'Info 2026 (20ᵉ édition)
+> Branche : `defi/musee-reussites-2046`
 
-Currently, two official plugins are available:
+En saisissant n'importe quoi dans le prompt d'une obscure IA, vous avez été
+projeté·e vingt ans dans le futur. Ce musée consigne — avant qu'ils ne
+s'effacent — vos souvenirs des inventions, découvertes et aventures humaines
+qui ont mené l'Humanité de 2006 à 2046.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## L'expérience
 
-## React Compiler
+- **Hall d'entrée** — une nébuleuse de particules qui réagit au curseur.
+- **Le vestibule du temps** — le prologue du voyage, en quatre fragments.
+- **La Frise des Quarante Ans** — 16 jalons (2006 → 2046) en défilement
+  horizontal épinglé, avec lecture de l'année en direct.
+- **Six salles thématiques** — Énergies Infinies, Vivant Régénéré, Horizons,
+  Intelligences, Solidarités, Hasards Heureux — chacune avec sa couleur, sa
+  citation et ses pièces exposées.
+- **Les collections insolites** — échecs fertiles, concours Lépine, gestes
+  anonymes : les réussites sans prix Nobel.
+- **Visite guidée** — un parcours commenté qui pilote le défilement
+  (pause à la moindre interaction, Échap pour quitter, narration aria-live).
+- **Épilogue** — « L'avenir ne se visite pas. Il se construit. »
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Le fond WebGL est un unique nuage de particules GPU qui **se métamorphose**
+selon la section visible : nébuleuse → tunnel du temps → double hélice →
+planète → tore → arbre en fleur.
 
-## Expanding the ESLint configuration
+## Accessibilité (« ouvert à toutes et tous »)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Respect de `prefers-reduced-motion` + bouton de bascule dans l'en-tête :
+  fond figé, frise verticale statique, défilement natif.
+- Navigation clavier complète, lien d'évitement, contrastes élevés,
+  `aria-live` pour la visite guidée, Échap pour fermer.
+- Particules réduites sur mobile, DPR plafonné, mise en page responsive.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Vite 7 · React 19 · TypeScript strict · Tailwind CSS 3 · Three.js (shaders
+GLSL maison) · GSAP ScrollTrigger · Lenis · lucide-react
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Commandes
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # tsc + vite build
+npm run lint       # eslint --max-warnings=0
+npm run test       # vitest (intégrité du contenu du musée)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Revue visuelle (Playwright, captures dans `shots/`, non versionnées) :
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev &                          # puis, dans un autre shell :
+node scripts/shot.mjs                  # parcours desktop complet
+node scripts/shot-mobile.mjs           # spot-check mobile 390px
 ```
+
+## Structure
+
+```
+src/
+  data/museum.ts            # tout le contenu éditorial (FR)
+  three/particleScene.ts    # nuage de particules morphing (6 formations GLSL)
+  lib/motion.ts             # préférence de mouvement (OS + override utilisateur)
+  lib/scroll.ts             # Lenis + GSAP, navigation par ancres
+  components/               # Hero, Prologue, TimelineSection (pin GSAP),
+                            # RoomsSection, CuriositiesSection, Epilogue,
+                            # GuidedTour, SiteHeader, ParticleBackground…
+```
+
+Le contenu (jalons, salles, collections, visite) se modifie dans un seul
+fichier : `src/data/museum.ts`.

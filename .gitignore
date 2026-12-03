@@ -13,6 +13,11 @@ dist-ssr
 coverage
 *.local
 
+# Visual review tooling
+shots/
+test-results/
+playwright-report/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

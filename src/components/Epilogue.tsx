@@ -12,6 +12,15 @@ export function Epilogue({ onStartTour }: { onStartTour: () => void }) {
       className="relative flex min-h-svh scroll-mt-24 flex-col items-center justify-center px-5 py-36 text-center"
       aria-label="Épilogue"
     >
+      {/* soft scrim so the blossoming tree never swallows the message */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(58% 46% at 50% 46%, rgba(3, 12, 9, 0.52) 0%, rgba(3, 12, 9, 0.2) 55%, transparent 78%)',
+        }}
+        aria-hidden="true"
+      />
       <Reveal>
         <p className="mb-7 flex items-center justify-center gap-3 text-[12px] uppercase tracking-[0.42em] text-teal-200/70">
           <span className="hairline w-10 md:w-16" aria-hidden="true" />

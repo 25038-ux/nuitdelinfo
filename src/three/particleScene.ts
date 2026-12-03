@@ -123,8 +123,10 @@ function tree(n: number): Float32Array {
   const branch = (origin: THREE.Vector3, dir: THREE.Vector3, len: number, depth: number) => {
     const end = origin.clone().addScaledVector(dir, len);
     segments.push({ a: origin.clone(), b: end.clone(), w: depth + 1 });
-    if (depth <= 0) {
+    if (depth <= 1) {
       tips.push(end);
+    }
+    if (depth <= 0) {
       return;
     }
     const children = depth === 3 ? 3 : 2;
@@ -141,21 +143,21 @@ function tree(n: number): Float32Array {
   branch(new THREE.Vector3(0, -13, 0), new THREE.Vector3(0, 1, 0), 7.2, 3);
 
   const out = new Float32Array(n * 3);
-  const branchCount = Math.floor(n * 0.72);
+  const branchCount = Math.floor(n * 0.6);
   for (let i = 0; i < n; i++) {
     if (i < branchCount) {
       const seg = segments[Math.floor(rand() * segments.length)];
       const t = rand();
-      out[i * 3] = seg.a.x + (seg.b.x - seg.a.x) * t + (rand() - 0.5) * 0.28;
-      out[i * 3 + 1] = seg.a.y + (seg.b.y - seg.a.y) * t + (rand() - 0.5) * 0.28;
-      out[i * 3 + 2] = seg.a.z + (seg.b.z - seg.a.z) * t + (rand() - 0.5) * 0.28;
+      out[i * 3] = seg.a.x + (seg.b.x - seg.a.x) * t + (rand() - 0.5) * 0.34;
+      out[i * 3 + 1] = seg.a.y + (seg.b.y - seg.a.y) * t + (rand() - 0.5) * 0.34;
+      out[i * 3 + 2] = seg.a.z + (seg.b.z - seg.a.z) * t + (rand() - 0.5) * 0.34;
     } else {
       // blossom cloud around the tips
       const tip = tips[Math.floor(rand() * tips.length)];
-      const spread = 1.9;
-      out[i * 3] = tip.x + (rand() - 0.5) * spread * 2;
-      out[i * 3 + 1] = tip.y + (rand() - 0.5) * spread * 1.4;
-      out[i * 3 + 2] = tip.z + (rand() - 0.5) * spread * 2;
+      const spread = 2.5;
+      out[i * 3] = tip.x + (rand() - 0.5) * spread * 2.2;
+      out[i * 3 + 1] = tip.y + (rand() - 0.5) * spread * 1.5;
+      out[i * 3 + 2] = tip.z + (rand() - 0.5) * spread * 2.2;
     }
   }
   return out;
@@ -315,7 +317,7 @@ export class ParticleScene {
         uStill: { value: this.reducedMotion ? 1 : 0 },
         uColorA: { value: FORMATION_COLORS[0][0].clone() },
         uColorB: { value: FORMATION_COLORS[0][1].clone() },
-        uOpacity: { value: 0.62 },
+        uOpacity: { value: 0.68 },
       },
     });
 
