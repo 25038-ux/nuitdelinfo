@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Entrance } from './components/Entrance';
+import { MuseumExperience } from './components/MuseumExperience';
 import { SiteHeader } from './components/SiteHeader';
 import { Hero } from './components/Hero';
 import { Prologue } from './components/Prologue';
@@ -15,13 +16,22 @@ import { isReducedMotion, subscribeReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Two ways through the same museum:
+ * — the visit: a continuous 3D walk behind the researcher (default);
+ * — the classic site: the full editorial page, for reduced motion and
+ *   any browser where WebGL is unavailable.
+ */
 export default function App() {
   const [entered, setEntered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(isReducedMotion());
+  const [webglFailed, setWebglFailed] = useState(false);
   const [progress, setProgress] = useState(0);
   const [tourActive, setTourActive] = useState(false);
   const rafPending = useRef(false);
-  const showMuseum = entered || reducedMotion;
+
+  const classic = reducedMotion || webglFailed;
+  const showMuseum = entered || classic;
 
   useEffect(() => subscribeReducedMotion(setReducedMotion), []);
 
@@ -33,8 +43,10 @@ export default function App() {
     };
   }, [showMuseum]);
 
+  // Smooth scrolling + reading progress for the classic site
+  // (the 3D visit owns its own scroll wiring).
   useEffect(() => {
-    if (!showMuseum) return;
+    if (!showMuseum || !classic) return;
     if (reducedMotion) stopSmoothScroll();
     else startSmoothScroll();
 
@@ -60,7 +72,7 @@ export default function App() {
       trigger.kill();
       window.clearTimeout(refresh);
     };
-  }, [showMuseum, reducedMotion]);
+  }, [showMuseum, classic, reducedMotion]);
 
   const handleEntered = useCallback(() => {
     setEntered(true);
@@ -68,34 +80,38 @@ export default function App() {
 
   const startTour = useCallback(() => setTourActive(true), []);
   const closeTour = useCallback(() => setTourActive(false), []);
+  const handleWebglFail = useCallback(() => setWebglFailed(true), []);
 
   return (
     <div className="relative min-h-svh">
       <a
-        href="#frise"
+        href={classic ? '#frise' : '#epilogue'}
         onClick={handleEntered}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[hsl(var(--green))] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#f6efdd]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[hsl(var(--blue))] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#f0f5ff]"
       >
-        Aller directement à la Grande Galerie
+        Aller directement au musée
       </a>
 
       {!showMuseum && <Entrance onEntered={handleEntered} />}
 
-      {showMuseum && (
-        <>
-          <SiteHeader progress={progress} onStartTour={startTour} />
-          <main>
-            <Hero onStartTour={startTour} />
-            <Prologue />
-            <TimelineSection />
-            <RoomsSection />
-            <CuriositiesSection />
-            <Epilogue onStartTour={startTour} />
-          </main>
-          <SiteFooter />
-          <GuidedTour active={tourActive} onClose={closeTour} />
-        </>
-      )}
+      {showMuseum &&
+        (classic ? (
+          <>
+            <SiteHeader progress={progress} onStartTour={startTour} />
+            <main>
+              <Hero onStartTour={startTour} />
+              <Prologue />
+              <TimelineSection />
+              <RoomsSection />
+              <CuriositiesSection />
+              <Epilogue onStartTour={startTour} />
+            </main>
+            <SiteFooter />
+            <GuidedTour active={tourActive} onClose={closeTour} />
+          </>
+        ) : (
+          <MuseumExperience onFail={handleWebglFail} />
+        ))}
     </div>
   );
 }

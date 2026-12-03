@@ -57,6 +57,12 @@ Object.defineProperty(Element.prototype, 'scrollIntoView', {
   writable: true,
   value: vi.fn(),
 })
+// JSDOM has no canvas renderer; individual canvas tests provide a 2D context.
+Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+  configurable: true,
+  writable: true,
+  value: vi.fn(() => null),
+})
 
 afterEach(async () => {
   cleanup()

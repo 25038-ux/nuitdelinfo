@@ -88,7 +88,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
       <div className="frame-mat rounded-3xl p-6 md:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[hsl(var(--brass-deep))]">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-[hsl(var(--blue-deep))]">
               Visite guidée · {index + 1} / {TOUR_STOPS.length}
             </p>
             <h3 className="font-display mt-2 text-2xl font-medium italic text-[hsl(var(--ink))]">
@@ -98,7 +98,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-[hsl(42_18%_78%)] text-[hsl(var(--muted))] transition-colors hover:border-[hsl(var(--brass)/0.6)] hover:text-[hsl(var(--brass-deep))]"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-[hsl(var(--border))] text-[hsl(var(--muted))] transition-colors hover:border-[hsl(var(--blue-deep)/0.5)] hover:text-[hsl(var(--blue-deep))]"
             aria-label="Quitter la visite guidée"
           >
             <X className="size-4" aria-hidden="true" />
@@ -115,7 +115,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
               <span
                 key={s.target}
                 className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === index ? 'w-7 bg-[hsl(var(--green))]' : i < index ? 'w-2.5 bg-[hsl(var(--green)/0.45)]' : 'w-2.5 bg-[hsl(42_18%_80%)]'
+                  i === index ? 'w-7 bg-[hsl(var(--blue))]' : i < index ? 'w-2.5 bg-[hsl(var(--blue)/0.4)]' : 'w-2.5 bg-[hsl(var(--border))]'
                 }`}
               />
             ))}
@@ -124,7 +124,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="flex items-center gap-2 rounded-full border border-[hsl(42_18%_78%)] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-[hsl(var(--green)/0.5)] hover:text-[hsl(var(--green))]"
+              className="flex items-center gap-2 rounded-full border border-[hsl(var(--border))] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-[hsl(var(--blue-deep)/0.5)] hover:text-[hsl(var(--blue-deep))]"
             >
               {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
               {paused ? 'Reprendre' : 'Pause'}
@@ -132,7 +132,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={skip}
-              className="flex items-center gap-2 rounded-full border border-[hsl(42_18%_78%)] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-[hsl(var(--brass)/0.6)] hover:text-[hsl(var(--brass-deep))]"
+              className="flex items-center gap-2 rounded-full border border-[hsl(var(--border))] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-[hsl(var(--blue-deep)/0.5)] hover:text-[hsl(var(--blue-deep))]"
             >
               <SkipForward className="size-3.5" aria-hidden="true" />
               Suivant

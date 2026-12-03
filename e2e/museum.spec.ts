@@ -1,31 +1,42 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-async function openMuseum(page: Page) {
+async function openMuseum(page: Page, mode: 'classic' | 'immersive' = 'classic') {
   await page.goto('/')
   const doors = page.getByRole('button', { name: 'Ouvrir les portes' })
   if (await doors.count()) await doors.click()
-  await expect(page.getByRole('region', { name: 'Grand hall du musée' })).toBeVisible()
+  if (mode === 'classic') {
+    await expect(page.getByRole('region', { name: 'Grand hall du musée' })).toBeVisible()
+  } else {
+    await expect(page.getByRole('img', { name: /Musée en trois dimensions/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Réussites')
+  }
 }
 
-test('les portes peuvent être passées sans animation ni WebGL obligatoire', async ({ page }) => {
+test('le site classique reste complet lorsque WebGL est indisponible', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null
+  })
   await page.goto('/')
   await expect(page.getByRole('dialog', { name: 'Entrée du musée' })).toBeVisible()
   await page.getByRole('button', { name: 'Passer l’introduction' }).click()
   await expect(page.getByRole('region', { name: 'Grand hall du musée' })).toBeVisible()
   await expect(page.getByRole('dialog', { name: 'Entrée du musée' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Salle des Solidarités' })).toBeVisible()
 })
 
-test('les actions principales restent visibles après les animations', async ({ page }) => {
+test('la visite immersive démarre, se met en pause et reste sans erreur', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await openMuseum(page)
+  await openMuseum(page, 'immersive')
 
-  const enter = page.getByRole('button', { name: 'Commencer la visite' })
-  const tour = page.locator('[data-hall="cta"]').filter({ hasText: 'Visite guidée' })
-  await expect(enter).toHaveCSS('opacity', '1')
-  await expect(tour).toHaveCSS('opacity', '1')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Réussites')
+  const tour = page.getByRole('button', { name: 'Visite guidée' })
+  await expect(tour).toBeVisible()
+  await expect(page.locator('header').getByRole('button', { name: 'Revoir les portes' })).toBeVisible()
+  await tour.click()
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
+  await page.mouse.wheel(0, 160)
+  await expect(page.getByRole('button', { name: 'Visite guidée' })).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -59,7 +70,7 @@ test('le lien d’évitement est le premier arrêt clavier', async ({ page }) =>
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.keyboard.press('Tab')
-  const skip = page.getByRole('link', { name: 'Aller directement à la Grande Galerie' })
+  const skip = page.getByRole('link', { name: 'Aller directement au musée' })
   await expect(skip).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#frise$/)

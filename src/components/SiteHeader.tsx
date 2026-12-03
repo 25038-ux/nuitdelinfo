@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Landmark, Play, Zap, ZapOff } from 'lucide-react';
+import { Play, Zap, ZapOff } from 'lucide-react';
 import { isReducedMotion, setForcedReducedMotion, subscribeReducedMotion } from '../lib/motion';
 import { scrollToTarget } from '../lib/scroll';
 
@@ -11,7 +11,7 @@ const NAV = [
 ];
 
 export function SiteHeader({ progress, onStartTour }: { progress: number; onStartTour: () => void }) {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 32);
   const [reduced, setReduced] = useState(isReducedMotion());
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function SiteHeader({ progress, onStartTour }: { progress: number; onStar
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? 'border-b border-[hsl(42_18%_84%)] bg-[#faf7ef]/90 py-2.5 shadow-[0_8px_30px_-18px_rgba(60,50,25,0.35)] backdrop-blur-sm' : 'bg-transparent py-4'
+        scrolled ? 'border-b border-[hsl(var(--border))] bg-[#f5f8fb]/92 py-2.5 shadow-[0_8px_30px_-18px_rgba(18,30,56,0.35)] backdrop-blur-sm' : 'bg-transparent py-4'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
@@ -37,10 +37,11 @@ export function SiteHeader({ progress, onStartTour }: { progress: number; onStar
             e.preventDefault();
             scrollToTarget('#hall', 1.6);
           }}
-          className="group flex items-center gap-2.5"
+          className="group flex items-center gap-3"
         >
-          <span className="grid size-9 place-items-center rounded-full border border-[hsl(var(--brass)/0.5)] bg-[hsl(var(--brass)/0.1)] text-[hsl(var(--brass-deep))] transition-transform duration-500 group-hover:rotate-[20deg]">
-            <Landmark className="size-[18px]" aria-hidden="true" />
+          {/* the museum's mark — one blue square, one white letter */}
+          <span className="font-serif grid size-9 place-items-center rounded-[3px] bg-[hsl(var(--blue-ink))] text-xl leading-none text-[#eef3fb] transition-transform duration-500 group-hover:-rotate-6">
+            M
           </span>
           <span className="leading-tight">
             <span className="font-display block text-[15px] font-semibold tracking-wide text-[hsl(var(--ink))]">
@@ -61,7 +62,7 @@ export function SiteHeader({ progress, onStartTour }: { progress: number; onStar
                 e.preventDefault();
                 scrollToTarget(item.href, 1.8);
               }}
-              className="text-[13px] uppercase tracking-[0.18em] text-[hsl(var(--muted))] transition-colors duration-300 hover:text-[hsl(var(--green))]"
+              className="text-[13px] uppercase tracking-[0.18em] text-[hsl(var(--muted))] underline-offset-4 transition-colors duration-300 hover:text-[hsl(var(--blue-deep))] hover:underline hover:decoration-[hsl(var(--blue-deep)/0.5)]"
             >
               {item.label}
             </a>
@@ -74,7 +75,7 @@ export function SiteHeader({ progress, onStartTour }: { progress: number; onStar
             onClick={() => setForcedReducedMotion(!reduced)}
             aria-pressed={reduced}
             title={reduced ? 'Réactiver les animations' : 'Réduire les animations'}
-            className="grid size-9 place-items-center rounded-full border border-[hsl(42_18%_78%)] text-[hsl(var(--muted))] transition-colors duration-300 hover:border-[hsl(var(--brass)/0.6)] hover:text-[hsl(var(--brass-deep))]"
+            className="grid size-9 place-items-center rounded-full border border-[hsl(var(--border))] text-[hsl(var(--muted))] transition-colors duration-300 hover:border-[hsl(var(--blue-deep)/0.5)] hover:text-[hsl(var(--blue-deep))]"
           >
             {reduced ? <ZapOff className="size-4" aria-hidden="true" /> : <Zap className="size-4" aria-hidden="true" />}
             <span className="sr-only">{reduced ? 'Réactiver les animations' : 'Réduire les animations'}</span>
@@ -82,7 +83,7 @@ export function SiteHeader({ progress, onStartTour }: { progress: number; onStar
           <button
             type="button"
             onClick={onStartTour}
-            className="flex items-center gap-2 rounded-full bg-[hsl(var(--green))] px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#f6efdd] transition-all duration-300 hover:bg-[hsl(152_45%_27%)] hover:shadow-[0_10px_26px_-10px_hsl(var(--green)/0.6)]"
+            className="flex items-center gap-2 rounded-full bg-[hsl(var(--blue))] px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#f0f5ff] transition-all duration-300 hover:bg-[hsl(var(--blue-hover))] hover:shadow-[0_10px_26px_-10px_hsl(var(--blue)/0.6)]"
           >
             <Play className="size-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Visite guidée</span>
@@ -91,10 +92,10 @@ export function SiteHeader({ progress, onStartTour }: { progress: number; onStar
         </div>
       </div>
 
-      {/* reading progress */}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-[hsl(42_18%_86%)]" aria-hidden="true">
+      {/* reading progress — one blue line, nothing else */}
+      <div className="absolute inset-x-0 bottom-0 h-px bg-[hsl(var(--border))]" aria-hidden="true">
         <div
-          className="h-full bg-gradient-to-r from-[hsl(var(--green))] via-[hsl(var(--brass))] to-[hsl(43_68%_52%)] transition-[width] duration-150"
+          className="h-full bg-[hsl(var(--blue))] transition-[width] duration-150"
           style={{ width: `${Math.round(progress * 1000) / 10}%` }}
         />
       </div>

@@ -23,14 +23,12 @@ export interface Room {
   index: string;
   name: string;
   subtitle: string;
-  icon: string;
   hue: string;
   quote: string;
   exhibits: Exhibit[];
 }
 
 export interface Curiosity {
-  icon: string;
   title: string;
   text: string;
 }
@@ -63,7 +61,7 @@ export interface Wing {
   plaque: string;
 }
 
-/** The three physical wings of the Grande Galerie. */
+/** The three physical wings of the Grande Galerie — one sky, three hours. */
 export const WINGS: Wing[] = [
   {
     era: 'souvenirs',
@@ -71,9 +69,9 @@ export const WINGS: Wing[] = [
     name: 'Aile des Souvenirs',
     span: '2006 — 2025',
     note: 'Les réussites déjà acquises, accrochées comme des toiles de maîtres.',
-    wall: '#ece1cc',
-    floor: '#b99a6e',
-    plaque: '#7a6444',
+    wall: '#e6e9ee',
+    floor: '#a9b2bf',
+    plaque: '#2a3f6e',
   },
   {
     era: 'present',
@@ -81,9 +79,9 @@ export const WINGS: Wing[] = [
     name: 'Rotonde du Présent',
     span: '2026',
     note: 'Le centre du musée. Vous êtes ici — tout bascule dans cette rotonde.',
-    wall: '#f3ecdc',
-    floor: '#c4a87a',
-    plaque: '#8a6a34',
+    wall: '#f3f6fa',
+    floor: '#b8c1cd',
+    plaque: '#b3401f',
   },
   {
     era: 'avenir',
@@ -91,9 +89,9 @@ export const WINGS: Wing[] = [
     name: 'Aile des Horizons',
     span: '2026 — 2046',
     note: 'Les salles claires du futur, éclairées par les verrières de 2046.',
-    wall: '#e9eddd',
-    floor: '#a8b294',
-    plaque: '#4a6844',
+    wall: '#dfe8f4',
+    floor: '#9dafc9',
+    plaque: '#1e3a8a',
   },
 ];
 
@@ -218,8 +216,7 @@ export const ROOMS: Room[] = [
     index: 'I',
     name: 'Salle des Énergies Infinies',
     subtitle: 'Fusion, soleils artificiels et réseaux vivants',
-    icon: 'zap',
-    hue: '36 55% 33%',
+    hue: '224 62% 38%',
     quote: '« Nous avons cessé de brûler le passé. Nous avons appris à allumer le futur. »',
     exhibits: [
       {
@@ -241,8 +238,7 @@ export const ROOMS: Room[] = [
     index: 'II',
     name: 'Salle du Vivant Régénéré',
     subtitle: 'Coraux sauvés, forêts revenues, espèces reconquises',
-    icon: 'leaf',
-    hue: '145 34% 28%',
+    hue: '212 52% 34%',
     quote: '« La nature n’avait pas besoin que nous la dominions. Elle attendait que nous la rejoignions. »',
     exhibits: [
       {
@@ -264,8 +260,7 @@ export const ROOMS: Room[] = [
     index: 'III',
     name: 'Salle des Horizons',
     subtitle: 'La Lune, Mars, et les lueurs du commencement',
-    icon: 'rocket',
-    hue: '208 34% 35%',
+    hue: '232 46% 40%',
     quote: '« Nous n’avons pas quitté la Terre. Nous avons élargi ce que “chez nous” voulait dire. »',
     exhibits: [
       {
@@ -287,8 +282,7 @@ export const ROOMS: Room[] = [
     index: 'IV',
     name: 'Salle des Intelligences',
     subtitle: 'IA bienveillantes, savoir ouvert, traduction universelle',
-    icon: 'brain',
-    hue: '188 30% 32%',
+    hue: '218 38% 42%',
     quote: '« La machine n’a jamais remplacé la pensée. Elle lui a offert des épaules où s’asseoir. »',
     exhibits: [
       {
@@ -310,8 +304,7 @@ export const ROOMS: Room[] = [
     index: 'V',
     name: 'Salle des Solidarités',
     subtitle: 'Santé pour tous, villes humaines, éducation sans frontières',
-    icon: 'heart',
-    hue: '14 48% 40%',
+    hue: '12 66% 34%',
     quote: '« Le progrès ne comptait que s’il descendait jusqu’à la dernière personne de la dernière rue. »',
     exhibits: [
       {
@@ -333,8 +326,7 @@ export const ROOMS: Room[] = [
     index: 'VI',
     name: 'Salle des Hasards Heureux',
     subtitle: 'Erreurs fécondes, bricolages de génie, concours Lépine',
-    icon: 'sparkles',
-    hue: '32 62% 34%',
+    hue: '204 56% 36%',
     quote: '« L’Humanité n’a pas seulement du génie. Elle a de la chance — et elle sait la garder. »',
     exhibits: [
       {
@@ -355,32 +347,26 @@ export const ROOMS: Room[] = [
 
 export const CURIOSITIES: Curiosity[] = [
   {
-    icon: 'flask-conical',
     title: 'Le Cabinet des Échecs Fertiles',
     text: 'Chaque vitrine raconte une catastrophe de laboratoire devenue découverte : colle trop faible devenue Post-it, four à micro-ondes né d’une barre chocolat fondue.',
   },
   {
-    icon: 'wrench',
     title: 'Le Grenier du Concours Lépine',
     text: 'Les inventions qui ne changent pas l’Histoire mais changent la vie : la poignée ergonomique, le bec verseur anti-goutte, la pile bouton.',
   },
   {
-    icon: 'sprout',
     title: 'L’Herbier Numérique',
     text: 'Pour chaque espèce végétale sauvée entre 2026 et 2046, une graine réelle et son génome complet, conservés côte à côte.',
   },
   {
-    icon: 'hand-heart',
     title: 'La Galerie des Gestes',
     text: 'Des photographies anonymes : une main tendue, un outil partagé, un cours improvisé. Les réussites sans prix Nobel.',
   },
   {
-    icon: 'message-circle-heart',
     title: 'Le Mur des Mercis',
     text: 'Des milliers de mots laissés par les visiteurs de 2046 aux équipes d’aujourd’hui. Certains vous sont peut-être adressés.',
   },
   {
-    icon: 'telescope',
     title: 'L’Observatoire des Presque',
     text: 'Les inventions qui ont failli ne jamais exister, sauvées d’une nuit, d’un email, d’une insomnie — comme ce musée.',
   },

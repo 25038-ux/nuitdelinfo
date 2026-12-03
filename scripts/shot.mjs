@@ -12,12 +12,18 @@ page.on('console', (m) => {
 page.on('pageerror', (e) => errors.push(String(e)));
 
 await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
-await page.waitForTimeout(4000);
-await page.screenshot({ path: 'shots/01-hero.png' });
+await page.waitForTimeout(3000);
+await page.screenshot({ path: 'shots/00-doors.png' });
+
+// mid-opening
+await page.locator('button', { hasText: 'Ouvrir les portes' }).click();
+await page.waitForTimeout(1400);
+await page.screenshot({ path: 'shots/00b-opening.png' });
+await page.waitForTimeout(3500);
+await page.screenshot({ path: 'shots/01-hall.png' });
 
 /** Smoothly wheel-scroll to a document Y position (Lenis-friendly). */
 async function wheelTo(targetY) {
-  await page.evaluate(() => window.scrollTo(0, window.scrollY)); // sync
   for (let i = 0; i < 60; i++) {
     const y = await page.evaluate(() => window.scrollY);
     const diff = targetY - y;
@@ -38,12 +44,14 @@ await wheelTo(await anchorY('#prologue') + 200);
 await page.screenshot({ path: 'shots/02-prologue.png' });
 
 await wheelTo(await anchorY('#frise') + 40);
-await page.screenshot({ path: 'shots/03-frise-start.png' });
+await page.screenshot({ path: 'shots/03-galerie-aile1.png' });
 
-// deep inside the pinned frise
 const friseY = await anchorY('#frise');
-await wheelTo(friseY + 3500);
-await page.screenshot({ path: 'shots/03b-frise-mid.png' });
+await wheelTo(friseY + 2600);
+await page.screenshot({ path: 'shots/03b-galerie-mid.png' });
+
+await wheelTo(friseY + 5200);
+await page.screenshot({ path: 'shots/03c-galerie-avenir.png' });
 
 await wheelTo(await anchorY('#salles') + 60);
 await page.screenshot({ path: 'shots/04-salles.png' });
@@ -58,7 +66,7 @@ await page.screenshot({ path: 'shots/06-epilogue.png' });
 await wheelTo(0);
 const tourButton = page.locator('button', { hasText: 'Visite guidée' }).first();
 await tourButton.click();
-await page.waitForTimeout(3500);
+await page.waitForTimeout(3000);
 await page.screenshot({ path: 'shots/07-tour.png' });
 
 console.log('CONSOLE_ERRORS:', JSON.stringify(errors, null, 2));

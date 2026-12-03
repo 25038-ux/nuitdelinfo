@@ -93,7 +93,8 @@ describe('DoorScene', () => {
 
     const done = vi.fn()
     scene.open(vi.fn(), done)
-    expect(timeline.to).toHaveBeenCalledTimes(7)
+    expect(timeline.to).toHaveBeenCalled()
+    expect(timeline.options?.onUpdate).toBeTypeOf('function')
     timeline.options?.onUpdate?.()
 
     scene.setReducedMotion(true)

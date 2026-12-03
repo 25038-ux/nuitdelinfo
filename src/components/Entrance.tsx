@@ -100,7 +100,7 @@ export function Entrance({ onEntered }: { onEntered: () => void }) {
 
   return (
     <section
-      className="fixed inset-0 z-[60] overflow-hidden bg-[#f3eee1]"
+      className="fixed inset-0 z-[60] overflow-hidden bg-[#eff3f8]"
       role="dialog"
       aria-modal="true"
       aria-label="Entrée du musée"
@@ -109,13 +109,13 @@ export function Entrance({ onEntered }: { onEntered: () => void }) {
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       ) : (
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,#f3eee1_0%,#e9e0c8_60%,#ddcfae_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,#eff3f8_0%,#dfe6ef_60%,#ccd6e4_100%)]"
           aria-hidden="true"
         />
       )}
 
       <div
-        className="pointer-events-none absolute inset-0 bg-[#fdfbf5] transition-opacity duration-150"
+        className="pointer-events-none absolute inset-0 bg-[#f7fafd] transition-opacity duration-150"
         style={{ opacity: fade }}
         aria-hidden="true"
       />
@@ -123,43 +123,41 @@ export function Entrance({ onEntered }: { onEntered: () => void }) {
       <button
         type="button"
         onClick={finish}
-        className="absolute right-5 top-5 z-10 rounded-full border border-[#8b7950]/40 bg-[#faf7ef]/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#3f513f] backdrop-blur-sm transition-colors hover:bg-white md:right-8 md:top-7"
+        className="absolute right-5 top-5 z-10 rounded-full border border-[hsl(var(--border))] bg-white/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[hsl(var(--blue-deep))] backdrop-blur-sm transition-colors hover:bg-white md:right-8 md:top-7"
       >
         Passer l’introduction
       </button>
 
       <div
-        className={`absolute inset-0 flex flex-col items-center justify-between px-5 pb-10 pt-24 text-center transition-all duration-700 ${
+        className={`absolute inset-0 flex flex-col items-center px-5 pb-9 pt-[7vh] text-center transition-all duration-700 ${
           opening ? 'pointer-events-none -translate-y-6 opacity-0' : 'opacity-100'
         }`}
       >
-        <p className="max-w-[70vw] text-[11px] uppercase tracking-[0.28em] text-[#6d6248] sm:max-w-none sm:text-[12px] sm:tracking-[0.42em]">
+        {/* headline lives on the plaster, clear of the blue doors */}
+        <p className="max-w-[70vw] text-[11px] uppercase tracking-[0.28em] text-[hsl(var(--muted))] sm:max-w-none sm:text-[12px] sm:tracking-[0.42em]">
           Nuit de l’Info 2026 · vous êtes le chercheur
         </p>
+        <h1
+          id="entrance-title"
+          className="font-display mx-auto mt-4 max-w-4xl text-balance text-[9vw] font-medium leading-[1.02] tracking-tight text-[hsl(var(--ink))] sm:text-[6.5vw] lg:text-[4.4rem]"
+        >
+          Poussez les portes du <em className="font-serif text-accent">musée</em>
+        </h1>
 
-        <div>
-          <h1
-            id="entrance-title"
-            className="font-display mx-auto max-w-4xl text-balance text-[11vw] font-medium leading-[1.02] tracking-tight text-[#1c2b23] sm:text-[8vw] lg:text-[5.6rem]"
-          >
-            Poussez les portes du <em className="text-brass">musée</em>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-balance text-base leading-relaxed text-[#5d5540] md:text-lg">
+        <div className="mt-auto flex flex-col items-center gap-4">
+          <p className="mx-auto max-w-xl text-balance text-[15px] leading-relaxed text-[hsl(var(--body))] md:text-base">
             De retour de 2046, vos souvenirs s’effacent déjà. Ils sont conservés
             ici — quarante ans de réussites humaines, {MUSEUM_SPAN}.
           </p>
-        </div>
-
-        <div className="flex flex-col items-center gap-4">
           <button
             type="button"
             onClick={enter}
-            className="group flex items-center gap-3 rounded-full bg-[#1d4a38] px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#f6efdd] shadow-[0_18px_44px_rgba(29,74,56,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#245a44]"
+            className="group flex items-center gap-3 rounded-full bg-[hsl(var(--blue))] px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#f0f5ff] shadow-[0_18px_44px_-14px_hsl(var(--blue)/0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--blue-hover))]"
           >
             <DoorOpen className="size-5 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" />
             Ouvrir les portes
           </button>
-          <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#6d6248] sm:text-[12px] sm:tracking-[0.24em]">
+          <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[hsl(var(--muted))] sm:text-[12px] sm:tracking-[0.24em]">
             <MousePointerClick className="size-3.5" aria-hidden="true" />
             ou faites défiler pour entrer
           </p>

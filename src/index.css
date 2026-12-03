@@ -4,52 +4,58 @@
 
 /* ==========================================================================
    Le Musée des Réussites — design tokens
-   A restrained, art-directed system: plaster & travertine neutrals,
-   one botanical green (growth), one engraved brass (transmission),
-   one terracotta (the human hand). Nothing neon, nothing random.
+   One coherent palette: cloudy whites (the sky over the museum),
+   one deep blue (the future, the doors, the identity),
+   one ember red (the human hand — used sparingly, only where it means
+   something: the present year, the final call, the researcher's scarf).
+   Black ink dust drifts in the light — the only particle, in two places.
    ========================================================================== */
 
 @layer base {
   :root {
-    /* surfaces */
-    --paper: 45 43% 96%; /* page background, warm plaster */
-    --parchment: 44 36% 92%; /* alternating section tone */
-    --wall: 41 28% 89%; /* gallery wall tone */
-    --card: 45 45% 98%; /* raised surface — frame mats */
-    --popover: 45 45% 98%;
+    /* surfaces — cloudy whites, cool and quiet */
+    --cloud: 216 33% 97%; /* page background */
+    --mist: 214 26% 93%; /* alternating section tone */
+    --haze: 213 20% 89%; /* deeper gallery tone */
+    --card: 0 0% 100%; /* raised surface — frame mats */
+    --popover: 0 0% 100%;
 
-    /* text — never pure black, always readable (WCAG 2.2 AA) */
-    --ink: 155 26% 11%; /* headings, deep green-black (~15:1 on paper) */
-    --body: 150 13% 29%; /* body copy (~6.5:1 on paper) */
-    --muted: 32 14% 36%; /* captions, labels (~5:1 on paper) */
+    /* text — blue-blacks, always readable (WCAG 2.2 AA) */
+    --ink: 222 47% 11%; /* headings (~15:1 on cloud) */
+    --body: 220 18% 30%; /* body copy (~8:1 on cloud) */
+    --muted: 218 12% 40%; /* captions, labels (~5.4:1 on cloud) */
 
-    /* identity accents — used with restraint */
-    --green: 154 48% 20%; /* primary action — the living museum */
-    --green-hover: 154 46% 26%;
-    --brass: 38 50% 42%; /* accent — engraved plaques, hairlines */
-    --brass-deep: 36 55% 30%; /* text-safe brass (~5.5:1 on paper) */
-    --clay: 14 45% 42%; /* tertiary — the human touch, sparing */
+    /* identity — the museum's blue, one family, three depths */
+    --blue: 224 72% 46%; /* primary action — the door blue */
+    --blue-hover: 224 68% 40%;
+    --blue-deep: 226 58% 32%; /* text-safe accent (~6.5:1 on cloud) */
+    --blue-ink: 228 56% 22%; /* plates, archways, darkest blue */
+    --sky: 214 80% 88%; /* daylight washes */
+
+    /* the human hand — ember red, rationed */
+    --ember: 14 78% 45%; /* small markers, the present moment */
+    --ember-deep: 12 66% 34%; /* text-safe ember (~5.6:1 on cloud) */
 
     /* system */
-    --background: var(--paper);
+    --background: var(--cloud);
     --foreground: var(--ink);
     --card-foreground: var(--ink);
     --popover-foreground: var(--ink);
-    --primary: var(--green);
-    --primary-foreground: 44 50% 94%;
-    --secondary: 42 24% 88%;
+    --primary: var(--blue);
+    --primary-foreground: 214 60% 97%;
+    --secondary: 214 24% 90%;
     --secondary-foreground: var(--ink);
     --muted-foreground: var(--muted);
-    --accent: var(--brass);
-    --accent-foreground: 44 50% 95%;
-    --destructive: 4 58% 40%;
+    --accent: var(--blue-deep);
+    --accent-foreground: 214 60% 96%;
+    --destructive: 4 62% 40%;
     --destructive-foreground: 0 0% 98%;
-    --success: 154 48% 24%;
-    --warning: 36 70% 34%;
-    --border: 40 20% 80%;
-    --input: 40 20% 80%;
-    --ring: 154 48% 26%;
-    --radius: 0.875rem;
+    --success: 224 72% 36%;
+    --warning: 14 78% 36%;
+    --border: 216 16% 84%;
+    --input: 216 16% 84%;
+    --ring: 224 72% 46%;
+    --radius: 0.75rem;
   }
 }
 
@@ -77,19 +83,19 @@
     font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     font-optical-sizing: auto;
     line-height: 1.65;
-    background-color: #f8f4ec;
-    background-image: linear-gradient(180deg, rgba(255, 251, 240, 0.75) 0%, rgba(248, 244, 236, 0) 34%);
+    background-color: #f2f5f9;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(242, 245, 249, 0) 34%);
     overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     color: hsl(var(--ink));
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: hsl(var(--green) / 0.92);
-    color: #f8f4e8;
+    background: hsl(var(--blue) / 0.92);
+    color: #f4f8ff;
   }
 
   :focus-visible {
@@ -102,67 +108,80 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #efe8d8;
+    background: #e8edf3;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(38 20% 68%);
+    background: hsl(217 16% 70%);
     border-radius: 999px;
-    border: 2px solid #efe8d8;
+    border: 2px solid #e8edf3;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--brass));
+    background: hsl(var(--blue-deep));
   }
 }
 
 @layer utilities {
+  /* display voice — Space Grotesk, tight and confident */
   .font-display {
-    font-family: 'Fraunces', ui-serif, Georgia, serif;
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     font-optical-sizing: auto;
-    font-variation-settings: 'opsz' 144;
+  }
+
+  /* poetic voice — Instrument Serif italic, for the words that carry feeling */
+  .font-serif {
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
   }
 
   .text-balance {
     text-wrap: balance;
   }
 
-  /* engraved-brass lettering — deep, readable, no neon */
-  .text-brass {
-    background: linear-gradient(100deg, hsl(34 58% 28%) 5%, hsl(41 62% 42%) 48%, hsl(34 58% 30%) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* the accent word — deep blue, one consistent treatment site-wide */
+  .text-accent {
+    color: hsl(var(--blue-deep));
   }
 
-  /* museum frame — white mat, quiet daylight shadow */
+  /* museum frame — white mat, cool daylight shadow */
   .frame-mat {
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
     box-shadow:
-      0 1px 2px rgba(62, 50, 24, 0.07),
-      0 14px 34px -14px rgba(62, 50, 24, 0.22);
+      0 1px 2px rgba(18, 30, 56, 0.06),
+      0 14px 34px -14px rgba(18, 30, 56, 0.2);
   }
 
-  /* engraved brass plaque — dark enough for cream text (AA) */
-  .brass-plate {
-    background: linear-gradient(165deg, hsl(41 52% 42%), hsl(33 55% 29%) 72%);
-    color: #fbf3de;
+  /* engraved year plate — deep blue, cream numerals (AA) */
+  .year-plate {
+    background: linear-gradient(165deg, hsl(226 54% 30%), hsl(228 56% 21%) 72%);
+    color: #eef3fb;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      inset 0 -1px 2px rgba(70, 45, 10, 0.5),
-      0 4px 10px -4px rgba(70, 45, 10, 0.55);
-    text-shadow: 0 1px 1px rgba(70, 45, 10, 0.6);
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 2px rgba(8, 14, 34, 0.5),
+      0 4px 10px -4px rgba(8, 14, 34, 0.5);
+    text-shadow: 0 1px 1px rgba(8, 14, 34, 0.55);
   }
 
-  /* dark-green information pill — guaranteed contrast on any floor */
+  /* the present moment gets the ember plate — once, on purpose */
+  .year-plate-ember {
+    background: linear-gradient(165deg, hsl(14 74% 40%), hsl(10 68% 29%) 72%);
+    color: #fdf1ea;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1px 2px rgba(52, 12, 4, 0.5),
+      0 4px 10px -4px rgba(52, 12, 4, 0.5);
+    text-shadow: 0 1px 1px rgba(52, 12, 4, 0.55);
+  }
+
+  /* dark-blue information pill — guaranteed contrast on any floor */
   .info-pill {
-    background: hsl(var(--green) / 0.92);
-    color: #f4eeda;
-    box-shadow: 0 8px 22px -10px hsl(var(--green) / 0.7);
+    background: hsl(var(--blue-ink) / 0.94);
+    color: #e8effa;
+    box-shadow: 0 8px 22px -10px hsl(var(--blue-ink) / 0.7);
   }
 
-  /* gallery spotlight above a frame */
+  /* gallery spotlight — cool daylight wash above a frame */
   .spotlight {
-    background: radial-gradient(55% 90% at 50% 0%, hsl(46 80% 68% / 0.32), transparent 70%);
+    background: radial-gradient(55% 90% at 50% 0%, hsl(214 90% 84% / 0.5), transparent 70%);
   }
 
   /* archway — museum door silhouette */
@@ -170,19 +189,20 @@
     border-radius: 999px 999px 24px 24px;
   }
 
-  .hairline-brass {
-    background: linear-gradient(90deg, transparent, hsl(var(--brass) / 0.6), transparent);
+  /* hairline rules — the museum's pencil lines */
+  .hairline {
+    background: linear-gradient(90deg, transparent, hsl(var(--blue-deep) / 0.45), transparent);
     height: 1px;
   }
 
-  .hairline-green {
-    background: linear-gradient(90deg, transparent, hsl(var(--green) / 0.45), transparent);
+  .hairline-solid {
+    background: hsl(var(--border));
     height: 1px;
   }
 
   /* alternating section tone */
   .wall-panel {
-    background: linear-gradient(180deg, hsl(var(--parchment)), hsl(var(--parchment) / 0.55));
+    background: linear-gradient(180deg, hsl(var(--mist)), hsl(var(--mist) / 0.55));
   }
 }
 
@@ -214,7 +234,7 @@
 /* Keep the complete hall, including its actions, above the fold on laptops. */
 @media (min-width: 1024px) and (max-height: 800px) {
   .hero-title {
-    font-size: 5.4rem;
+    font-size: 5rem;
   }
 }
 

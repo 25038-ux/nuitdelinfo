@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+const webgl = vi.hoisted(() => ({ fail: false }))
+
 vi.mock('gsap', () => ({
   gsap: {
     registerPlugin: vi.fn(),
@@ -10,7 +12,7 @@ vi.mock('gsap', () => ({
       to: vi.fn().mockReturnThis(),
       from: vi.fn().mockReturnThis(),
     })),
-    to: vi.fn(),
+    to: vi.fn(() => ({ kill: vi.fn() })),
     ticker: { add: vi.fn(), remove: vi.fn(), lagSmoothing: vi.fn() },
   },
 }))
@@ -38,11 +40,25 @@ vi.mock('./three/doorScene', () => ({
   },
 }))
 
+vi.mock('./three/museumScene', () => ({
+  MuseumScene: class {
+    constructor() {
+      if (webgl.fail) throw new Error('WebGL indisponible')
+    }
+    setPointer = vi.fn()
+    setProgress = vi.fn()
+    setReducedMotion = vi.fn()
+    resize = vi.fn()
+    dispose = vi.fn()
+  },
+}))
+
 import App from './App'
 import { setForcedReducedMotion } from './lib/motion'
 
 beforeEach(() => {
   window.localStorage.clear()
+  webgl.fail = false
   // le harnais de test simule prefers-reduced-motion: forcer les animations
   // pour que l'entrée (les portes) soit bien rendue
   setForcedReducedMotion(false)
@@ -59,15 +75,14 @@ describe('Musée des Réussites de l’Humanité', () => {
 
     await user.click(screen.getByRole('button', { name: /ouvrir les portes/i }))
 
-    expect(screen.getByRole('region', { name: 'Grand hall du musée' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Musée en trois dimensions/ })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: /Le Musée des\s*Réussites\s*de l’Humanité/ })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: /Grande Galerie/ })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /Grande Galerie/ })).not.toBeInTheDocument()
   })
 
-  it('présente les trois ailes et les six salles', async () => {
-    const user = userEvent.setup()
+  it('présente les trois ailes et les six salles dans le site classique', () => {
+    setForcedReducedMotion(true)
     render(<App />)
-    await user.click(screen.getByRole('button', { name: /ouvrir les portes/i }))
 
     expect(screen.getAllByText(/Aile des Souvenirs/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/Rotonde du Présent/).length).toBeGreaterThan(0)
@@ -85,10 +100,10 @@ describe('Musée des Réussites de l’Humanité', () => {
     }
   })
 
-  it('ouvre la visite guidée, navigue, puis la ferme avec Échap', async () => {
+  it('ouvre la visite guidée classique, navigue, puis la ferme avec Échap', async () => {
     const user = userEvent.setup()
+    setForcedReducedMotion(true)
     render(<App />)
-    await user.click(screen.getByRole('button', { name: /ouvrir les portes/i }))
 
     const hall = screen.getByRole('region', { name: 'Grand hall du musée' })
     await user.click(within(hall).getByRole('button', { name: 'Visite guidée' }))
@@ -110,7 +125,7 @@ describe('Musée des Réussites de l’Humanité', () => {
 
     await user.click(screen.getByRole('button', { name: 'Passer l’introduction' }))
 
-    expect(screen.getByRole('region', { name: 'Grand hall du musée' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Musée en trois dimensions/ })).toBeInTheDocument()
     expect(screen.queryByRole('dialog', { name: 'Entrée du musée' })).not.toBeInTheDocument()
   })
 
@@ -125,10 +140,12 @@ describe('Musée des Réussites de l’Humanité', () => {
 
     const enable = screen.getByRole('button', { name: 'Réactiver les animations' })
     expect(enable).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('region', { name: 'Grand hall du musée' })).toBeInTheDocument()
     expect(window.localStorage.getItem('musee-reduced-motion')).toBe('1')
     await user.click(enable)
 
     expect(screen.getByRole('button', { name: 'Réduire les animations' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('img', { name: /Musée en trois dimensions/ })).toBeInTheDocument()
     expect(window.localStorage.getItem('musee-reduced-motion')).toBe('0')
   })
 
@@ -139,5 +156,16 @@ describe('Musée des Réussites de l’Humanité', () => {
     expect(screen.getByRole('region', { name: 'Grand hall du musée' })).toBeInTheDocument()
     expect(screen.queryByRole('dialog', { name: 'Entrée du musée' })).not.toBeInTheDocument()
     expect(document.body.style.overflow).not.toBe('hidden')
+  })
+
+  it('bascule vers le site classique si WebGL est indisponible', async () => {
+    const user = userEvent.setup()
+    webgl.fail = true
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: /ouvrir les portes/i }))
+
+    expect(screen.getByRole('region', { name: 'Grand hall du musée' })).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: /Musée en trois dimensions/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: /Grande Galerie/ })).toBeInTheDocument()
   })
 })

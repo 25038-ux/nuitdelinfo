@@ -4,6 +4,7 @@ import { ArrowDown, Map, Play } from 'lucide-react';
 import { isReducedMotion } from '../lib/motion';
 import { scrollToTarget } from '../lib/scroll';
 import { MUSEUM_SPAN } from '../data/museum';
+import { InkDust } from './InkDust';
 
 /** The great hall — first space inside the museum, after the doors. */
 export function Hero({ onStartTour }: { onStartTour: () => void }) {
@@ -31,39 +32,42 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
       className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
       aria-label="Grand hall du musée"
     >
-      {/* architectural backdrop: sunlit arches receding */}
+      {/* architectural backdrop: arches receding under a cloudy sky, ink dust in the light */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div
           data-hall="arch"
-          className="absolute left-1/2 top-1/2 h-[130%] w-[min(92vw,880px)] -translate-x-1/2 -translate-y-1/2 border border-[hsl(var(--brass)/0.28)]"
+          className="absolute left-1/2 top-1/2 h-[130%] w-[min(92vw,880px)] -translate-x-1/2 -translate-y-1/2 border border-[hsl(var(--blue-deep)/0.18)]"
           style={{ borderRadius: '999px 999px 0 0', borderBottom: 'none' }}
         />
         <div
           data-hall="arch"
-          className="absolute left-1/2 top-1/2 h-[108%] w-[min(74vw,660px)] -translate-x-1/2 -translate-y-1/2 border border-[hsl(var(--brass)/0.4)]"
+          className="absolute left-1/2 top-1/2 h-[108%] w-[min(74vw,660px)] -translate-x-1/2 -translate-y-1/2 border border-[hsl(var(--blue-deep)/0.3)]"
           style={{ borderRadius: '999px 999px 0 0', borderBottom: 'none' }}
         />
         <div
           className="absolute inset-x-0 top-0 h-1/2"
-          style={{ background: 'radial-gradient(60% 80% at 50% 0%, hsl(46 85% 72% / 0.28), transparent 70%)' }}
+          style={{ background: 'radial-gradient(60% 80% at 50% 0%, hsl(214 85% 86% / 0.55), transparent 70%)' }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-24" style={{ background: 'linear-gradient(180deg, transparent, hsl(38 35% 78% / 0.4))' }} />
+        <div className="absolute inset-x-0 bottom-0 h-24" style={{ background: 'linear-gradient(180deg, transparent, hsl(213 24% 82% / 0.45))' }} />
+        <div className="absolute inset-0">
+          <InkDust />
+        </div>
       </div>
 
       <p
         data-hall="overline"
-        className="mb-5 flex items-center gap-3 text-[12px] uppercase tracking-[0.42em] text-[hsl(var(--brass-deep))] md:text-[13px]"
+        className="mb-5 flex items-center gap-3 text-[12px] uppercase tracking-[0.42em] text-[hsl(var(--blue-deep))] md:text-[13px]"
       >
-        <span className="hairline-brass w-10 md:w-16" aria-hidden="true" />
+        <span className="hairline w-10 md:w-16" aria-hidden="true" />
         Nuit de l’Info 2026 · 20ᵉ édition
-        <span className="hairline-brass w-10 md:w-16" aria-hidden="true" />
+        <span className="hairline w-10 md:w-16" aria-hidden="true" />
       </p>
 
-      <h1 className="hero-title font-display max-w-6xl text-balance text-[12.5vw] font-medium leading-[1.0] tracking-tight text-[hsl(var(--ink))] sm:text-[10vw] lg:text-[6.8rem]">
+      <h1 className="hero-title font-display max-w-6xl text-balance text-[12.5vw] font-medium leading-[1.0] tracking-tight text-[hsl(var(--ink))] sm:text-[10vw] lg:text-[6.6rem]">
         <span data-hall="line" className="block">
           Le Musée des
         </span>
-        <span data-hall="line" className="text-brass block italic">
+        <span data-hall="line" className="font-serif text-accent block text-[1.12em] leading-[0.9]">
           Réussites
         </span>
         <span data-hall="line" className="block">
@@ -76,7 +80,7 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
         conservés dans trois ailes et six salles — de 2006 à 2046.
       </p>
 
-      <p data-hall="meta" className="font-display mt-4 text-xl italic tracking-wide text-[hsl(var(--brass-deep))] md:text-2xl">
+      <p data-hall="meta" className="font-serif mt-4 text-2xl text-[hsl(var(--blue-deep))] md:text-[1.7rem]">
         {MUSEUM_SPAN}
       </p>
 
@@ -85,7 +89,7 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
           data-hall="cta"
           type="button"
           onClick={() => scrollToTarget('#prologue', 1.8)}
-          className="group flex items-center gap-2.5 rounded-full bg-[hsl(var(--green))] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#f6efdd] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(152_45%_27%)] hover:shadow-[0_16px_36px_-12px_hsl(var(--green)/0.55)]"
+          className="group flex items-center gap-2.5 rounded-full bg-[hsl(var(--blue))] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#f0f5ff] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--blue-hover))] hover:shadow-[0_16px_36px_-12px_hsl(var(--blue)/0.55)]"
         >
           <Map className="size-4 transition-transform duration-300 group-hover:-rotate-12" aria-hidden="true" />
           Commencer la visite
@@ -94,7 +98,7 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
           data-hall="cta"
           type="button"
           onClick={onStartTour}
-          className="flex items-center gap-2.5 rounded-full border border-[hsl(var(--brass)/0.55)] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[hsl(var(--brass-deep))] transition-all duration-300 hover:border-[hsl(var(--brass))] hover:bg-[hsl(var(--brass)/0.08)]"
+          className="flex items-center gap-2.5 rounded-full border border-[hsl(var(--blue-deep)/0.45)] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[hsl(var(--blue-deep))] transition-all duration-300 hover:border-[hsl(var(--blue-deep))] hover:bg-[hsl(var(--blue-deep)/0.07)]"
         >
           <Play className="size-4" aria-hidden="true" />
           Visite guidée
