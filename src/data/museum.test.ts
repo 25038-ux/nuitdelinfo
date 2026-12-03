@@ -27,7 +27,7 @@ describe('contenu du musée', () => {
   });
 
   it('la visite guidée vise des ancres qui existent dans la page', () => {
-    const anchors = ['#hero', '#prologue', '#frise', '#salles', '#collections', '#epilogue'];
+    const anchors = ['#hall', '#prologue', '#frise', '#salles', '#collections', '#epilogue'];
     for (const stop of TOUR_STOPS) {
       expect(anchors).toContain(stop.target);
       expect(stop.dwellMs).toBeGreaterThan(1000);

@@ -5,6 +5,7 @@ import { isReducedMotion } from '../lib/motion';
 import { scrollToTarget } from '../lib/scroll';
 import { MUSEUM_SPAN } from '../data/museum';
 
+/** The great hall — first space inside the museum, after the doors. */
 export function Hero({ onStartTour }: { onStartTour: () => void }) {
   const rootRef = useRef<HTMLElement>(null);
 
@@ -13,79 +14,87 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
     const ctx = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: 'power3.out' } })
-        .from('[data-hero="overline"]', { y: 24, opacity: 0, duration: 0.9, delay: 0.25 })
-        .from('[data-hero="line"]', { y: 90, opacity: 0, duration: 1.15, stagger: 0.14 }, '-=0.5')
-        .from('[data-hero="meta"]', { y: 30, opacity: 0, duration: 0.9 }, '-=0.55')
-        .from('[data-hero="cta"]', { y: 24, duration: 0.8, stagger: 0.1 }, '-=0.5')
-        .from('[data-hero="hint"]', { opacity: 0, duration: 1 }, '-=0.2');
+        .from('[data-hall="arch"]', { scaleY: 0.6, opacity: 0, transformOrigin: 'bottom center', duration: 1.4 }, 0)
+        .from('[data-hall="overline"]', { y: 20, opacity: 0, duration: 0.8 }, 0.35)
+        .from('[data-hall="line"]', { y: 64, opacity: 0, duration: 1.05, stagger: 0.13 }, 0.45)
+        .from('[data-hall="meta"]', { y: 24, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.95)
+        // Les actions restent lisibles même si une animation est interrompue.
+        .from('[data-hall="cta"]', { y: 18, duration: 0.7, stagger: 0.1 }, 1.15);
     }, rootRef);
     return () => ctx.revert();
   }, []);
 
   return (
     <section
-      id="hero"
+      id="hall"
       ref={rootRef}
-      className="relative flex min-h-svh flex-col items-center justify-center px-5 py-24 text-center md:py-28"
-      aria-label="Hall d'entrée du musée"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
+      aria-label="Grand hall du musée"
     >
-      {/* soft scrim so the nebula never swallows the title */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(58% 46% at 50% 46%, rgba(3, 12, 9, 0.66) 0%, rgba(3, 12, 9, 0.28) 55%, transparent 78%)',
-        }}
-        aria-hidden="true"
-      />
+      {/* architectural backdrop: sunlit arches receding */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div
+          data-hall="arch"
+          className="absolute left-1/2 top-1/2 h-[130%] w-[min(92vw,880px)] -translate-x-1/2 -translate-y-1/2 border border-[hsl(var(--brass)/0.28)]"
+          style={{ borderRadius: '999px 999px 0 0', borderBottom: 'none' }}
+        />
+        <div
+          data-hall="arch"
+          className="absolute left-1/2 top-1/2 h-[108%] w-[min(74vw,660px)] -translate-x-1/2 -translate-y-1/2 border border-[hsl(var(--brass)/0.4)]"
+          style={{ borderRadius: '999px 999px 0 0', borderBottom: 'none' }}
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-1/2"
+          style={{ background: 'radial-gradient(60% 80% at 50% 0%, hsl(46 85% 72% / 0.28), transparent 70%)' }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-24" style={{ background: 'linear-gradient(180deg, transparent, hsl(38 35% 78% / 0.4))' }} />
+      </div>
+
       <p
-        data-hero="overline"
-        className="mb-7 flex items-center gap-3 text-[12px] uppercase tracking-[0.42em] text-emerald-200/80 md:text-[13px]"
+        data-hall="overline"
+        className="mb-5 flex items-center gap-3 text-[12px] uppercase tracking-[0.42em] text-[hsl(var(--brass-deep))] md:text-[13px]"
       >
-        <span className="hairline w-10 md:w-16" aria-hidden="true" />
+        <span className="hairline-brass w-10 md:w-16" aria-hidden="true" />
         Nuit de l’Info 2026 · 20ᵉ édition
-        <span className="hairline w-10 md:w-16" aria-hidden="true" />
+        <span className="hairline-brass w-10 md:w-16" aria-hidden="true" />
       </p>
 
-      <h1 className="font-display max-w-6xl text-balance text-[13vw] font-medium leading-[0.98] tracking-tight text-[hsl(var(--ink))] sm:text-[11vw] lg:text-[7.5rem]">
-        <span data-hero="line" className="block">
+      <h1 className="hero-title font-display max-w-6xl text-balance text-[12.5vw] font-medium leading-[1.0] tracking-tight text-[hsl(var(--ink))] sm:text-[10vw] lg:text-[6.8rem]">
+        <span data-hall="line" className="block">
           Le Musée des
         </span>
-        <span data-hero="line" className="shimmer-text block italic">
+        <span data-hall="line" className="text-brass block italic">
           Réussites
         </span>
-        <span data-hero="line" className="block">
+        <span data-hall="line" className="block">
           de l’Humanité
         </span>
       </h1>
 
-      <p data-hero="meta" className="mt-8 max-w-xl text-balance text-base leading-relaxed text-[hsl(var(--ink-dim))] md:text-lg">
+      <p data-hall="meta" className="mt-6 max-w-xl text-balance text-base leading-relaxed text-[hsl(var(--muted))] md:text-lg">
         Quarante ans d’inventions, de découvertes et d’aventures humaines,
-        rapportés d’un voyage en 2046 — avant que les souvenirs ne s’effacent.
+        conservés dans trois ailes et six salles — de 2006 à 2046.
       </p>
 
-      <p
-        data-hero="meta"
-        className="font-display mt-5 text-xl italic tracking-wide text-amber-200/90 text-glow-gold md:text-2xl"
-      >
+      <p data-hall="meta" className="font-display mt-4 text-xl italic tracking-wide text-[hsl(var(--brass-deep))] md:text-2xl">
         {MUSEUM_SPAN}
       </p>
 
-      <div className="mt-11 flex flex-col items-center gap-3.5 sm:flex-row">
+      <div className="mt-8 flex flex-col items-center gap-3.5 sm:flex-row">
         <button
-          data-hero="cta"
+          data-hall="cta"
           type="button"
           onClick={() => scrollToTarget('#prologue', 1.8)}
-          className="group flex items-center gap-2.5 rounded-full bg-emerald-300 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-emerald-950 transition-all duration-300 hover:bg-emerald-200 hover:shadow-[0_0_44px_hsl(152_76%_55%/0.45)]"
+          className="group flex items-center gap-2.5 rounded-full bg-[hsl(var(--green))] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#f6efdd] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(152_45%_27%)] hover:shadow-[0_16px_36px_-12px_hsl(var(--green)/0.55)]"
         >
           <Map className="size-4 transition-transform duration-300 group-hover:-rotate-12" aria-hidden="true" />
-          Entrer dans le musée
+          Commencer la visite
         </button>
         <button
-          data-hero="cta"
+          data-hall="cta"
           type="button"
           onClick={onStartTour}
-          className="flex items-center gap-2.5 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-all duration-300 hover:border-amber-200/60 hover:text-amber-100"
+          className="flex items-center gap-2.5 rounded-full border border-[hsl(var(--brass)/0.55)] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[hsl(var(--brass-deep))] transition-all duration-300 hover:border-[hsl(var(--brass))] hover:bg-[hsl(var(--brass)/0.08)]"
         >
           <Play className="size-4" aria-hidden="true" />
           Visite guidée
@@ -93,11 +102,11 @@ export function Hero({ onStartTour }: { onStartTour: () => void }) {
       </div>
 
       <div
-        data-hero="hint"
-        className="absolute bottom-8 flex flex-col items-center gap-2 text-[hsl(var(--ink-dim))]"
+        data-hall="meta"
+        className="absolute bottom-8 flex flex-col items-center gap-2 text-[hsl(var(--muted))]"
         aria-hidden="true"
       >
-        <span className="text-[10px] uppercase tracking-[0.34em]">Faites défiler le temps</span>
+        <span className="text-[10px] uppercase tracking-[0.34em]">Traverser le vestibule</span>
         <ArrowDown className="size-4 animate-scroll-hint" />
       </div>
     </section>

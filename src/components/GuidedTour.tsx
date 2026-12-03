@@ -80,10 +80,10 @@ function TourPanel({ onClose }: { onClose: () => void }) {
         {stop.title}. {stop.text}
       </p>
 
-      <div className="glass rounded-3xl p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] md:p-7">
+      <div className="frame-mat rounded-3xl p-6 md:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-emerald-200/80">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-[hsl(var(--brass-deep))]">
               Visite guidée · {index + 1} / {TOUR_STOPS.length}
             </p>
             <h3 className="font-display mt-2 text-2xl font-medium italic text-[hsl(var(--ink))]">
@@ -93,14 +93,14 @@ function TourPanel({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 text-[hsl(var(--ink-dim))] transition-colors hover:border-white/40 hover:text-white"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-[hsl(42_18%_78%)] text-[hsl(var(--muted))] transition-colors hover:border-[hsl(var(--brass)/0.6)] hover:text-[hsl(var(--brass-deep))]"
             aria-label="Quitter la visite guidée"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[hsl(var(--ink-dim))] md:text-[15px]" aria-hidden="true">
+        <p className="mt-3 text-sm leading-relaxed text-[hsl(var(--muted))] md:text-[15px]" aria-hidden="true">
           {stop.text}
         </p>
 
@@ -110,7 +110,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
               <span
                 key={s.target}
                 className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === index ? 'w-7 bg-emerald-300' : i < index ? 'w-2.5 bg-emerald-300/50' : 'w-2.5 bg-white/15'
+                  i === index ? 'w-7 bg-[hsl(var(--green))]' : i < index ? 'w-2.5 bg-[hsl(var(--green)/0.45)]' : 'w-2.5 bg-[hsl(42_18%_80%)]'
                 }`}
               />
             ))}
@@ -119,7 +119,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-emerald-300/50 hover:text-emerald-200"
+              className="flex items-center gap-2 rounded-full border border-[hsl(42_18%_78%)] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-[hsl(var(--green)/0.5)] hover:text-[hsl(var(--green))]"
             >
               {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
               {paused ? 'Reprendre' : 'Pause'}
@@ -127,7 +127,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={skip}
-              className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-amber-200/60 hover:text-amber-100"
+              className="flex items-center gap-2 rounded-full border border-[hsl(42_18%_78%)] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--ink))] transition-colors hover:border-[hsl(var(--brass)/0.6)] hover:text-[hsl(var(--brass-deep))]"
             >
               <SkipForward className="size-3.5" aria-hidden="true" />
               Suivant
@@ -135,7 +135,7 @@ function TourPanel({ onClose }: { onClose: () => void }) {
           </div>
         </div>
 
-        <p className="mt-4 text-[11px] text-[hsl(var(--ink-dim))]">
+        <p className="mt-4 text-[11px] text-[hsl(var(--muted))]">
           Astuce : faites défiler pour mettre la visite en pause · Échap pour quitter
         </p>
       </div>

@@ -2,39 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Le Musée des Réussites — design tokens
+   A restrained, art-directed system: plaster & travertine neutrals,
+   one botanical green (growth), one engraved brass (transmission),
+   one terracotta (the human hand). Nothing neon, nothing random.
+   ========================================================================== */
+
 @layer base {
   :root {
-    /* Museum dark palette — aurora / bioluminescent nature-tech */
-    --background: 168 45% 4%;
-    --foreground: 45 30% 93%;
-    --card: 168 40% 6%;
-    --card-foreground: 45 30% 93%;
-    --popover: 168 40% 6%;
-    --popover-foreground: 45 30% 93%;
-    --primary: 152 76% 55%;
-    --primary-foreground: 168 60% 6%;
-    --secondary: 168 30% 12%;
-    --secondary-foreground: 45 30% 93%;
-    --muted: 168 25% 14%;
-    --muted-foreground: 160 15% 62%;
-    --accent: 43 96% 62%;
-    --accent-foreground: 168 60% 6%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 168 25% 16%;
-    --input: 168 25% 16%;
-    --ring: 152 76% 55%;
-    --radius: 0.875rem;
+    /* surfaces */
+    --paper: 45 43% 96%; /* page background, warm plaster */
+    --parchment: 44 36% 92%; /* alternating section tone */
+    --wall: 41 28% 89%; /* gallery wall tone */
+    --card: 45 45% 98%; /* raised surface — frame mats */
+    --popover: 45 45% 98%;
 
-    /* Museum-specific */
-    --ink: 45 30% 93%;
-    --ink-dim: 160 15% 62%;
-    --gold: 43 96% 62%;
-    --emerald: 152 76% 55%;
-    --cyan: 191 95% 62%;
-    --violet: 262 83% 72%;
-    --rose: 350 89% 70%;
-    --abyss: 168 45% 4%;
+    /* text — never pure black, always readable (WCAG 2.2 AA) */
+    --ink: 155 26% 11%; /* headings, deep green-black (~15:1 on paper) */
+    --body: 150 13% 29%; /* body copy (~6.5:1 on paper) */
+    --muted: 32 14% 36%; /* captions, labels (~5:1 on paper) */
+
+    /* identity accents — used with restraint */
+    --green: 154 48% 20%; /* primary action — the living museum */
+    --green-hover: 154 46% 26%;
+    --brass: 38 50% 42%; /* accent — engraved plaques, hairlines */
+    --brass-deep: 36 55% 30%; /* text-safe brass (~5.5:1 on paper) */
+    --clay: 14 45% 42%; /* tertiary — the human touch, sparing */
+
+    /* system */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card-foreground: var(--ink);
+    --popover-foreground: var(--ink);
+    --primary: var(--green);
+    --primary-foreground: 44 50% 94%;
+    --secondary: 42 24% 88%;
+    --secondary-foreground: var(--ink);
+    --muted-foreground: var(--muted);
+    --accent: var(--brass);
+    --accent-foreground: 44 50% 95%;
+    --destructive: 4 58% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 154 48% 24%;
+    --warning: 36 70% 34%;
+    --border: 40 20% 80%;
+    --input: 40 20% 80%;
+    --ring: 154 48% 26%;
+    --radius: 0.875rem;
   }
 }
 
@@ -57,19 +72,28 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background;
+    color: hsl(var(--body));
     font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    background-color: #04100c;
+    font-optical-sizing: auto;
+    line-height: 1.65;
+    background-color: #f8f4ec;
+    background-image: linear-gradient(180deg, rgba(255, 251, 240, 0.75) 0%, rgba(248, 244, 236, 0) 34%);
     overflow-x: clip;
   }
 
+  h1, h2, h3, h4 {
+    color: hsl(var(--ink));
+    letter-spacing: -0.015em;
+  }
+
   ::selection {
-    background: hsl(var(--emerald) / 0.85);
-    color: #04100c;
+    background: hsl(var(--green) / 0.92);
+    color: #f8f4e8;
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--emerald));
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -78,98 +102,93 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #04100c;
+    background: #efe8d8;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(168 25% 20%);
+    background: hsl(38 20% 68%);
     border-radius: 999px;
-    border: 2px solid #04100c;
+    border: 2px solid #efe8d8;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(152 40% 35%);
+    background: hsl(var(--brass));
   }
 }
 
 @layer utilities {
   .font-display {
     font-family: 'Fraunces', ui-serif, Georgia, serif;
+    font-optical-sizing: auto;
     font-variation-settings: 'opsz' 144;
-  }
-
-  .font-body {
-    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   }
 
   .text-balance {
     text-wrap: balance;
   }
 
-  .text-glow-emerald {
-    text-shadow:
-      0 0 24px hsl(var(--emerald) / 0.45),
-      0 0 80px hsl(var(--emerald) / 0.2);
+  /* engraved-brass lettering — deep, readable, no neon */
+  .text-brass {
+    background: linear-gradient(100deg, hsl(34 58% 28%) 5%, hsl(41 62% 42%) 48%, hsl(34 58% 30%) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .text-glow-gold {
-    text-shadow:
-      0 0 24px hsl(var(--gold) / 0.4),
-      0 0 90px hsl(var(--gold) / 0.18);
+  /* museum frame — white mat, quiet daylight shadow */
+  .frame-mat {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow:
+      0 1px 2px rgba(62, 50, 24, 0.07),
+      0 14px 34px -14px rgba(62, 50, 24, 0.22);
   }
 
-  .glass {
-    background: linear-gradient(135deg, hsl(168 35% 8% / 0.72), hsl(168 40% 5% / 0.55));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid hsl(160 30% 30% / 0.35);
+  /* engraved brass plaque — dark enough for cream text (AA) */
+  .brass-plate {
+    background: linear-gradient(165deg, hsl(41 52% 42%), hsl(33 55% 29%) 72%);
+    color: #fbf3de;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 2px rgba(70, 45, 10, 0.5),
+      0 4px 10px -4px rgba(70, 45, 10, 0.55);
+    text-shadow: 0 1px 1px rgba(70, 45, 10, 0.6);
   }
 
-  .hairline {
-    background: linear-gradient(90deg, transparent, hsl(var(--emerald) / 0.6), hsl(var(--gold) / 0.6), transparent);
+  /* dark-green information pill — guaranteed contrast on any floor */
+  .info-pill {
+    background: hsl(var(--green) / 0.92);
+    color: #f4eeda;
+    box-shadow: 0 8px 22px -10px hsl(var(--green) / 0.7);
+  }
+
+  /* gallery spotlight above a frame */
+  .spotlight {
+    background: radial-gradient(55% 90% at 50% 0%, hsl(46 80% 68% / 0.32), transparent 70%);
+  }
+
+  /* archway — museum door silhouette */
+  .arch {
+    border-radius: 999px 999px 24px 24px;
+  }
+
+  .hairline-brass {
+    background: linear-gradient(90deg, transparent, hsl(var(--brass) / 0.6), transparent);
     height: 1px;
   }
 
-  /* Film grain / atmosphere overlay */
-  .grain::after {
-    content: '';
-    position: fixed;
-    inset: -50%;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain-shift 9s steps(10) infinite;
+  .hairline-green {
+    background: linear-gradient(90deg, transparent, hsl(var(--green) / 0.45), transparent);
+    height: 1px;
   }
 
-  .aurora-veil {
-    background:
-      radial-gradient(60% 45% at 15% 0%, hsl(152 76% 55% / 0.09), transparent 70%),
-      radial-gradient(50% 40% at 85% 10%, hsl(191 95% 62% / 0.08), transparent 70%),
-      radial-gradient(45% 40% at 60% 90%, hsl(43 96% 62% / 0.05), transparent 70%);
+  /* alternating section tone */
+  .wall-panel {
+    background: linear-gradient(180deg, hsl(var(--parchment)), hsl(var(--parchment) / 0.55));
   }
-}
-
-@keyframes grain-shift {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -8%); }
-  30% { transform: translate(4%, 3%); }
-  50% { transform: translate(-6%, 6%); }
-  70% { transform: translate(7%, -4%); }
-  90% { transform: translate(-3%, 5%); }
 }
 
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-14px); }
-}
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-@keyframes marquee-x {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  50% { transform: translateY(-12px); }
 }
 
 @keyframes scroll-hint {
@@ -178,44 +197,31 @@
   100% { transform: translateY(0); opacity: 0; }
 }
 
-@keyframes shimmer-text {
-  0% { background-position: 200% center; }
-  100% { background-position: -200% center; }
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @layer utilities {
   .animate-float-slow {
     animation: float-slow 7s ease-in-out infinite;
   }
-  .animate-pulse-soft {
-    animation: pulse-soft 4.5s ease-in-out infinite;
-  }
   .animate-scroll-hint {
     animation: scroll-hint 2.2s ease-in-out infinite;
   }
-  .shimmer-text {
-    background: linear-gradient(
-      110deg,
-      hsl(var(--ink)) 35%,
-      hsl(var(--gold)) 50%,
-      hsl(var(--emerald)) 60%,
-      hsl(var(--ink)) 75%
-    );
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer-text 9s linear infinite;
+}
+
+/* Keep the complete hall, including its actions, above the fold on laptops. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hero-title {
+    font-size: 5.4rem;
   }
 }
 
-/* Respect users who prefer reduced motion: freeze decorative loops */
 @media (prefers-reduced-motion: reduce) {
-  .grain::after,
   .animate-float-slow,
-  .animate-pulse-soft,
   .animate-scroll-hint,
-  .shimmer-text {
+  .animate-\[marquee-x_46s_linear_infinite\] {
     animation: none !important;
   }
   html {
