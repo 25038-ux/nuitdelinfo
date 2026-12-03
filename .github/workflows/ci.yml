@@ -1,0 +1,55 @@
+name: Qualité continue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, tests, couverture, build et dépendances
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances verrouillées
+        run: npm ci
+
+      - name: Contrôler la qualité statique
+        run: npm run lint
+
+      - name: Exécuter les tests et produire LCOV
+        run: npm run test:coverage
+
+      - name: Vérifier le build de production
+        run: npm run build
+
+      - name: Bloquer les vulnérabilités hautes et critiques
+        run: npm audit --audit-level=high
+
+      - name: Publier le rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-lcov
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
