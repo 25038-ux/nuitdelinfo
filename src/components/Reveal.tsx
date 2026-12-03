@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { isReducedMotion, subscribeReducedMotion } from '../lib/motion';
 
 /**
  * Scroll-into-view reveal wrapper (IntersectionObserver, no scroll hijack).
@@ -16,8 +17,14 @@ export function Reveal({
   as?: 'div' | 'section' | 'figure' | 'li' | 'span';
 }) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  const [visible, setVisible] = useState(isReducedMotion);
+
+  useEffect(
+    () => subscribeReducedMotion((reduced) => {
+      // Keep revealed content visible if animations are later re-enabled.
+      if (reduced) setVisible(true);
+    }),
+    [],
   );
 
   useEffect(() => {
@@ -39,10 +46,11 @@ export function Reveal({
   }, [visible]);
 
   const style = {
-    transitionDelay: `${delay}ms`,
     opacity: visible ? 1 : 0,
     transform: visible ? 'translateY(0)' : 'translateY(28px)',
     transition: 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
+    // The longhand must follow the shorthand or its delay would be reset.
+    transitionDelay: `${delay}ms`,
   } as const;
 
   return (
