@@ -10,7 +10,7 @@ import { RoomsSection } from './components/RoomsSection';
 import { CuriositiesSection } from './components/CuriositiesSection';
 import { Epilogue, SiteFooter } from './components/Epilogue';
 import { GuidedTour } from './components/GuidedTour';
-import { startSmoothScroll } from './lib/scroll';
+import { startSmoothScroll, stopSmoothScroll } from './lib/scroll';
 import { isReducedMotion, subscribeReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -35,7 +35,8 @@ export default function App() {
 
   useEffect(() => {
     if (!showMuseum) return;
-    startSmoothScroll();
+    if (reducedMotion) stopSmoothScroll();
+    else startSmoothScroll();
 
     const trigger = ScrollTrigger.create({
       start: 0,
@@ -55,10 +56,11 @@ export default function App() {
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 400);
 
     return () => {
+      stopSmoothScroll();
       trigger.kill();
       window.clearTimeout(refresh);
     };
-  }, [showMuseum]);
+  }, [showMuseum, reducedMotion]);
 
   const handleEntered = useCallback(() => {
     setEntered(true);

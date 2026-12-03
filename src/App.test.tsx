@@ -11,7 +11,7 @@ vi.mock('gsap', () => ({
       from: vi.fn().mockReturnThis(),
     })),
     to: vi.fn(),
-    ticker: { add: vi.fn(), lagSmoothing: vi.fn() },
+    ticker: { add: vi.fn(), remove: vi.fn(), lagSmoothing: vi.fn() },
   },
 }))
 
