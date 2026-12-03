@@ -61,10 +61,15 @@ function TourPanel({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   const skip = useCallback(() => {
+    if (index >= TOUR_STOPS.length - 1) {
+      clearTimer();
+      onClose();
+      return;
+    }
     clearTimer();
     setPaused(false);
-    setIndex((i) => Math.min(i + 1, TOUR_STOPS.length - 1));
-  }, [clearTimer]);
+    setIndex(index + 1);
+  }, [clearTimer, index, onClose]);
 
   return (
     <div
