@@ -1,4 +1,19 @@
-flowchart LR
-  U[Utilisateur] --> F[Front<br/>React + shadcn]
-  F --> A[API]
-  A --> D[(Données)]
+flowchart TB
+  U[Visiteuse ou visiteur] --> A[App React]
+  A --> E[Entrée : portes Three.js]
+  A --> M{Mouvement réduit<br/>ou WebGL indisponible ?}
+  M -->|Non| X[Musée 3D]
+  M -->|Oui| C[Site éditorial complet]
+  X --> S[MuseumScene : architecture, objets, chercheur, caméra]
+  X --> I[Interface : visite, pause, préférences]
+  C --> D[Frise, salles, collections, visite accessible]
+  E --> P[doorScene : portes et chercheur]
+  S --> P
+  X --> R[Contenu TypeScript local]
+  C --> R
+  I --> O[Préférence de mouvement : système + choix local]
+  C --> O
+  Q[CI GitHub Actions] --> T[ESLint, Vitest/V8, build]
+  Q --> W[Playwright Chromium + axe-core]
+  Q --> N[Audit npm des dépendances]
+  T --> L[(Artefact LCOV)]

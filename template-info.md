@@ -1,31 +1,16 @@
-Using Node.js 20, Tailwind CSS v3.4.19, and Vite v7.2.4
+# Projet — Musée des Réussites de l’Humanité
 
-Tailwind CSS has been set up with the shadcn theme
+Application front-end initialisée avec Vite, React, TypeScript et Tailwind CSS,
+puis adaptée à la Nuit de l’Info 2026.
 
-Setup complete: /mnt/agents/output/app
+- Node.js 22 recommandé, npm avec verrouillage `package-lock.json`.
+- Point d’entrée : `src/main.tsx` puis `src/App.tsx`.
+- Styles globaux : `src/index.css` et `tailwind.config.js`.
+- Parcours principal : `src/components/Entrance.tsx` et
+  `src/components/MuseumExperience.tsx`.
+- Parcours classique : composants éditoriaux de `src/components/`.
+- Tests : `*.test.ts(x)` dans `src/` et scénarios Chromium dans `e2e/`.
+- Documentation actuelle : `README.md` et `docs/report.md`.
 
-Components (40+):
-  accordion, alert-dialog, alert, aspect-ratio, avatar, badge, breadcrumb,
-  button-group, button, calendar, card, carousel, chart, checkbox, collapsible,
-  command, context-menu, dialog, drawer, dropdown-menu, empty, field, form,
-  hover-card, input-group, input-otp, input, item, kbd, label, menubar,
-  navigation-menu, pagination, popover, progress, radio-group, resizable,
-  scroll-area, select, separator, sheet, sidebar, skeleton, slider, sonner,
-  spinner, switch, table, tabs, textarea, toggle-group, toggle, tooltip
-
-Usage:
-  import { Button } from '@/components/ui/button'
-  import { Card, CardHeader, CardTitle } from '@/components/ui/card'
-
-Structure:
-  src/sections/        Page sections
-  src/hooks/           Custom hooks
-  src/types/           Type definitions
-  src/App.css          Styles specific to the Webapp
-  src/App.tsx          Root React component
-  src/index.css        Global styles
-  src/main.tsx         Entry point for rendering the Webapp
-  index.html           Entry point for the Webapp
-  tailwind.config.js   Configures Tailwind's theme, plugins, etc.
-  vite.config.ts       Main build and dev server settings for Vite
-  postcss.config.js    Config file for CSS post-processing tools
+Les primitives shadcn peuvent être configurées par `components.json`, mais aucune
+API ou base de données n’est fournie par ce projet.

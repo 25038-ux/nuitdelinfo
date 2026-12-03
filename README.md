@@ -1,75 +1,111 @@
-# Le Musée des Réussites de l'Humanité · 2006—2046
+# Le Musée des Réussites de l’Humanité · 2006—2046
 
-> Défi national — Nuit de l'Info 2026 (20ᵉ édition)
-> Branche : `defi/musee-reussites-2046`
+> Nuit de l’Info 2026 · Défi Toyota Production System
+>
+> Dépôt public : [25038-ux/nuitdelinfo](https://github.com/25038-ux/nuitdelinfo) · Branche : `main`
 
-En saisissant n'importe quoi dans le prompt d'une obscure IA, vous avez été
-projeté·e vingt ans dans le futur. Ce musée consigne — avant qu'ils ne
-s'effacent — vos souvenirs des inventions, découvertes et aventures humaines
-qui ont mené l'Humanité de 2006 à 2046.
+Un musée immersif consacré aux réussites humaines : le visiteur ouvre deux portes,
+suit un chercheur dans trois ailes en 3D, puis découvre un épilogue tourné vers
+l’action. Une version éditoriale complète reste disponible sans WebGL ou lorsque
+les animations doivent être réduites.
 
-## L'expérience
+## Parcours
 
-- **Hall d'entrée** — une nébuleuse de particules qui réagit au curseur.
-- **Le vestibule du temps** — le prologue du voyage, en quatre fragments.
-- **La Frise des Quarante Ans** — 16 jalons (2006 → 2046) en défilement
-  horizontal épinglé, avec lecture de l'année en direct.
-- **Six salles thématiques** — Énergies Infinies, Vivant Régénéré, Horizons,
-  Intelligences, Solidarités, Hasards Heureux — chacune avec sa couleur, sa
-  citation et ses pièces exposées.
-- **Les collections insolites** — échecs fertiles, concours Lépine, gestes
-  anonymes : les réussites sans prix Nobel.
-- **Visite guidée** — un parcours commenté qui pilote le défilement
-  (pause à la moindre interaction, Échap pour quitter, narration aria-live).
-- **Épilogue** — « L'avenir ne se visite pas. Il se construit. »
+- **Le seuil** — portes bleues en Three.js, ouverture au clic et alternative pour
+  accéder directement au contenu.
+- **La Grande Galerie** — travelling continu commandé par le défilement, chercheur
+  animé, architecture et objets sur socles : LHC, ADN, vaccin, James-Webb, fusion,
+  corail, Lune et ville éponge.
+- **Trois temporalités** — Aile des Souvenirs, Rotonde du Présent et Aile des
+  Horizons. Une visite automatique peut être mise en pause ; la molette, le toucher
+  ou Échap rendent immédiatement la main.
+- **Le site classique** — prologue, frise de 16 jalons, six salles thématiques,
+  collections insolites, épilogue et visite guidée accessible.
 
-Le fond WebGL est un unique nuage de particules GPU qui **se métamorphose**
-selon la section visible : nébuleuse → tunnel du temps → double hélice →
-planète → tore → arbre en fleur.
+Le contenu après 2026 est une **fiction prospective**, pas une annonce de faits
+accomplis. Les réalisations antérieures sont racontées sous une forme éditoriale
+synthétique.
 
-## Accessibilité (« ouvert à toutes et tous »)
+## Accessibilité et résilience
 
-- Respect de `prefers-reduced-motion` + bouton de bascule dans l'en-tête :
-  fond figé, frise verticale statique, défilement natif.
-- Navigation clavier complète, lien d'évitement, contrastes élevés,
-  `aria-live` pour la visite guidée, Échap pour fermer.
-- Particules réduites sur mobile, DPR plafonné, mise en page responsive.
+- Préférence système `prefers-reduced-motion` et choix explicite persisté.
+- Bascule immédiate vers le site classique en mouvement réduit.
+- Repli complet vers le même site si la création du contexte WebGL échoue.
+- Navigation clavier, lien d’évitement, contrastes, libellés accessibles et sortie
+  de la visite par Échap.
+- Libération des ressources WebGL et des boucles d’animation au démontage.
+- Aucun compte, traceur, backend ou transmission de données personnelles.
 
-## Stack
+## Stack et organisation
 
-Vite 7 · React 19 · TypeScript strict · Tailwind CSS 3 · Three.js (shaders
-GLSL maison) · GSAP ScrollTrigger · Lenis · lucide-react
+Vite 7 · React 19 · TypeScript strict · Tailwind CSS 3 · Three.js · GSAP
+ScrollTrigger · Lenis · Vitest · Testing Library · Playwright · axe-core.
 
-## Commandes
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # tsc + vite build
-npm run lint       # eslint --max-warnings=0
-npm run test       # vitest (intégrité du contenu du musée)
-```
-
-Revue visuelle (Playwright, captures dans `shots/`, non versionnées) :
-
-```bash
-npm run dev &                          # puis, dans un autre shell :
-node scripts/shot.mjs                  # parcours desktop complet
-node scripts/shot-mobile.mjs           # spot-check mobile 390px
-```
-
-## Structure
-
-```
+```text
 src/
-  data/museum.ts            # tout le contenu éditorial (FR)
-  three/particleScene.ts    # nuage de particules morphing (6 formations GLSL)
-  lib/motion.ts             # préférence de mouvement (OS + override utilisateur)
-  lib/scroll.ts             # Lenis + GSAP, navigation par ancres
-  components/               # Hero, Prologue, TimelineSection (pin GSAP),
-                            # RoomsSection, CuriositiesSection, Epilogue,
-                            # GuidedTour, SiteHeader, ParticleBackground…
+  components/Entrance.tsx          # portes et entrée accessible
+  components/MuseumExperience.tsx  # interface et travelling 3D
+  components/GuidedTour.tsx        # visite du site classique
+  three/doorScene.ts               # portes, chercheur et utilitaires 3D
+  three/museumScene.ts             # galerie, objets, lumière et caméra
+  data/museum.ts                   # contenu éditorial français
+  lib/motion.ts                    # préférence de mouvement
+  lib/scroll.ts                    # défilement du site classique
+  App.tsx                          # choix du parcours et repli
 ```
 
-Le contenu (jalons, salles, collections, visite) se modifie dans un seul
-fichier : `src/data/museum.ts`.
+L’application est **uniquement front-end** : elle ne contacte aucune API métier et
+n’a pas de base de données. Le diagramme réel se trouve dans
+[`docs/diagrams/architecture.mmd`](docs/diagrams/architecture.mmd).
+
+## Développement
+
+Node.js 22 est recommandé (CI sur Node 22).
+
+```bash
+npm ci
+npm run dev              # http://localhost:3000
+npm run check            # lint + tests/couverture + build
+npm run test:e2e         # Chromium : parcours, responsive, WCAG
+npm audit --audit-level=high
+```
+
+`npm run dev -- --host 0.0.0.0 --port 7100` permet de choisir explicitement le
+port de prévisualisation. Les captures locales sont produites avec le serveur de
+test actif sur `127.0.0.1:5173` :
+
+```bash
+node scripts/shot3d.mjs
+node scripts/shot.mjs
+node scripts/shot-mobile.mjs
+```
+
+Les dossiers `coverage/`, `shots/` et `test-results/` sont ignorés par Git.
+
+## Preuves de qualité
+
+Mesures locales obtenues sur `6f9d7ce`, le 3 décembre 2026 :
+
+- **49 tests Vitest**, 11 fichiers, tous réussis ;
+- couverture V8 de tout `src/**/*.{ts,tsx}` : **97,48 % lignes**, **96,54 %
+  statements**, **90,16 % branches**, **90,44 % fonctions** ;
+- **7 parcours Playwright Chromium** réussis, dont entrée, visite, clavier,
+  mobile, absence de WebGL et audit WCAG automatisé ;
+- lint, compilation et build de production réussis.
+
+La CI installe les dépendances verrouillées, rejoue ces contrôles et publie
+`coverage/lcov.info` comme artefact. Ces mesures locales **ne valent pas résultat
+SonarCloud** : le Quality Gate Sonar, l’inscription et la protection de `main`
+sont suivis séparément dans [`docs/report.md`](docs/report.md).
+
+## Défi Toyota : éléments encore externes
+
+L’appel officiel de trois lignes exige l’identité générée à l’inscription. Il ne
+faut pas inventer cette valeur, le nom d’équipe, l’organisation SonarCloud ou le
+secret `SONAR_TOKEN`. Le propriétaire du dépôt doit créer le secret et configurer
+la règle de protection ; le projet doit ensuite être réellement scanné et figurer
+sur le leaderboard.
+
+- [Rapport et limites](docs/report.md)
+- [Notes de conception](docs/musee.md)
+- [Support de présentation](docs/deck.md)
